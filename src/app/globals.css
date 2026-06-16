@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --signal: #00e5ff;
+  --violet: #7c5cff;
+  --magenta: #ff4d8d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background-color: #06070d;
+  color: #e8ecf8;
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Light theme tokens */
+body[data-theme="light"] {
+  background-color: #eef1f8;
+  color: #0b0f1f;
+}
+body[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(11, 15, 31, 0.08);
+}
+body[data-theme="light"] .text-muted {
+  color: #5a627a;
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 229, 255, 0.25);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #06070d;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--signal), var(--violet));
+  border-radius: 999px;
+}
+
+/* Glass panels */
+.glass {
+  background: rgba(17, 22, 42, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(124, 92, 255, 0.14);
+}
+
+/* Animated gradient border wrapper */
+.gradient-border {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(120deg, var(--signal), var(--violet), var(--magenta)) border-box;
+  border: 1px solid transparent;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(120deg, #00e5ff 0%, #7c5cff 50%, #ff4d8d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+}
+
+.animated-gradient-bg {
+  background: linear-gradient(
+    120deg,
+    #06070d,
+    #0b0f1f,
+    #11162a,
+    #0a0d22
+  );
+  background-size: 300% 300%;
+}
+
+/* Custom cursor (desktop only) */
+@media (pointer: fine) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: none;
+  }
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease;
+}
+
+/* Noise/grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section-pad {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+@media (max-width: 768px) {
+  .section-pad {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px -8px rgba(0, 229, 255, 0.45);
+}
+.glow-violet {
+  box-shadow: 0 0 40px -8px rgba(124, 92, 255, 0.5);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Caret color helper for terminal */
+.caret-signal { caret-color: var(--signal); }
